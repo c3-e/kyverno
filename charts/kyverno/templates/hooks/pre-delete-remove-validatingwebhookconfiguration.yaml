@@ -27,6 +27,7 @@ spec:
       {{- end }}
     {{- end }}
     spec:
+      enableServiceLinks: false
       serviceAccountName: {{ template "kyverno.admission-controller.serviceAccountName" . }}
       automountServiceAccountToken: {{ $automountSAToken }}
       {{- with .Values.webhooksCleanup.podSecurityContext }}
