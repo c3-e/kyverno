@@ -99,6 +99,7 @@ spec:
       {{- end }}
     {{- end }}
     spec:
+      enableServiceLinks: false
       serviceAccountName: {{ template "kyverno.fullname" . }}-migrate-resources
       automountServiceAccountToken: {{ $automountSAToken }}
       {{- with .Values.crds.migration.podSecurityContext }}

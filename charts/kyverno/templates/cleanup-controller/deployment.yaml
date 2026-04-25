@@ -40,6 +40,7 @@ spec:
       annotations: {{ tpl (toYaml .) $ | nindent 8 }}
       {{- end }}
     spec:
+      enableServiceLinks: false
       {{- with .Values.cleanupController.imagePullSecrets | default .Values.global.imagePullSecrets }}
       imagePullSecrets:
         {{- tpl (include "kyverno.sortedImagePullSecrets" .) $ | nindent 8 }}
